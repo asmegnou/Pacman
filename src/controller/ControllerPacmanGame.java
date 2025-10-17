@@ -1,6 +1,7 @@
 package controller;
 
 import controller.command.LoadLayoutCommand;
+import controller.command.QuitCommand;
 import model.PacmanGame;
 import view.ViewCommand;
 import view.ViewPacmanGame;
@@ -28,6 +29,9 @@ public class ControllerPacmanGame extends AbstractController {
         viewGame.getLoadMenuItem().addActionListener(e->{
             new LoadLayoutCommand(pacmanGame).execute();
         });
+      
+        viewGame.getQuitItem().addActionListener(e -> new QuitCommand().execute());
+
         System.out.println("Jeu initialisé avec le layout: " + layoutFile);
     }
 }

@@ -62,6 +62,8 @@ public class ViewPacmanGame implements ObserverGame {
         // Centrer la fenêtre
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
     }
     public JMenuItem getLoadMenuItem() {
         return loadLayoutFileItem;
