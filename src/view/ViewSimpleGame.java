@@ -50,5 +50,13 @@ public class ViewSimpleGame implements ObserverGame {
     public void onTurnChanged(int turn){
         messageLabel.setText("tour : "+ turn);
     }
+
+
+     @Override
+    public void onGameChanged(){
+        //TODO
+        System.out.println("il ne se passe rien");
+    }
+
 }
 

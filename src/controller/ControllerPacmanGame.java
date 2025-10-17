@@ -1,5 +1,6 @@
 package controller;
 
+import controller.command.LoadLayoutCommand;
 import model.PacmanGame;
 import view.ViewCommand;
 import view.ViewPacmanGame;
@@ -18,12 +19,15 @@ public class ControllerPacmanGame extends AbstractController {
         //creer les vues 
          PacmanGame pacmanGame = (PacmanGame) getGame();
         ViewPacmanGame viewGame = new ViewPacmanGame(pacmanGame);
-        //ViewCommand viewCommand = new ViewCommand(this, getGame());
+        ViewCommand viewCommand = new ViewCommand(this);
         
         // Ajouter les observateurs
         getGame().addObserver(viewGame);
-       // getGame().addObserver(viewCommand);
-        
+        getGame().addObserver(viewCommand);        
+
+        viewGame.getLoadMenuItem().addActionListener(e->{
+            new LoadLayoutCommand(pacmanGame).execute();
+        });
         System.out.println("Jeu initialisé avec le layout: " + layoutFile);
     }
 }

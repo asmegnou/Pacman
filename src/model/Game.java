@@ -92,6 +92,13 @@ public abstract class Game implements Runnable, ObservableGame {
                 obs.onGameOver();
             }
         }   
+        @Override
+        public void notifyObserversGameChanged(){
+            for(ObserverGame obs : observers){
+                obs.onGameChanged();
+            }
+        }   
+        
     
         
         public abstract void initializeGame();

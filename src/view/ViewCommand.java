@@ -94,6 +94,12 @@ public class ViewCommand implements ObserverGame {
         tourLabel.setText("Tour : " + turn);
     }
 
+    @Override
+    public void onGameChanged(){
+        //TODO
+        System.out.println("le labyrinthe a changer");
+    }
+
     // Accesseurs pour les boutons et le slider
     public JButton getRestartButton() { return restartButton; }
     public JButton getPauseButton()   { return pauseButton; }

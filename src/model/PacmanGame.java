@@ -17,11 +17,22 @@ public class PacmanGame extends Game {
         return maze;
     }
 
-    public void initializeGame() {
+    public void setLayoutFile(String fileName){
+        this.layoutFile=fileName;
+        initializeGame();
+        notifyObserversGameChanged(); //notifier que le labyrithe a changer
 
+    }
+    public void initializeGame() {
+        
+
+        
         System.out.println("Début de initializeGame()...");
         
         try {
+           
+                agents.clear(); //pour eviter de rajouter des nouveaux agent sur une liste deja existante 
+            
             //chargement de labyrinth
             this.maze = new Maze( layoutFile);
             System.out.println("✓ Maze chargé avec succès: " + layoutFile);
@@ -33,6 +44,8 @@ public class PacmanGame extends Game {
             AgentFactory pacmanFactory = new PacmanFactory();
             for(PositionAgent pos : maze.getPacman_start()){
                 agents.add(pacmanFactory.createAgent(pos));
+                            System.out.println("la taille des agents: "+agents.size());
+
             }
 
             //creation des Fantomes 

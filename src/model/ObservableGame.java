@@ -4,5 +4,7 @@ public interface ObservableGame {
     public void removeObserver(ObserverGame observerGame);
     public void notifyObserversTurnChanged();
     public void notifyObserversGameOver();
+    public void notifyObserversGameChanged();
+
     
 }
