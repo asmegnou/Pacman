@@ -1,7 +1,7 @@
 package model;
 
 public class FantomFactory implements AgentFactory {
-    public Fantome createAgent(PositionAgent pos){
-        return new Fantome(pos);
+    public Fantome createAgent(PositionAgent pos, MoveStrategie strategie){
+        return new Fantome(pos, strategie);
     }
 }

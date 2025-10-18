@@ -1,5 +1,4 @@
 package view;
-import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -9,7 +8,6 @@ import model.Maze;
 import model.ObserverGame;
 import model.PacmanGame;
 
-import javax.swing.JFrame;
 
 public class ViewPacmanGame implements ObserverGame {
 
