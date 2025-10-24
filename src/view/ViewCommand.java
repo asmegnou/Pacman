@@ -15,6 +15,7 @@ public class ViewCommand implements ObserverGame {
     private JButton stepButton;
     private JSlider speedSlider;
     private JLabel tourLabel;
+    private JLabel infoLabel;
 
     private AbstractController controller;
 
@@ -53,14 +54,15 @@ public class ViewCommand implements ObserverGame {
         // --- Panneau du bas : slider + label tour ---
         JPanel bottomPanel = new JPanel(new GridLayout(1, 2));
 
-        speedSlider = new JSlider(1, 10, 5); // valeur initiale 5
+        speedSlider = new JSlider(1, 10, 2); // valeur initiale 2 qui corespond a 500 ms
         speedSlider.setMajorTickSpacing(1);
         speedSlider.setPaintTicks(true);
         speedSlider.setPaintLabels(true);
 
         tourLabel = new JLabel("Tour : 0", JLabel.CENTER);
         tourLabel.setFont(new Font("Arial", Font.BOLD, 16));
-
+        infoLabel = new JLabel("Number of turns per second");
+        bottomPanel.add(infoLabel);
         bottomPanel.add(speedSlider);
         bottomPanel.add(tourLabel);
 

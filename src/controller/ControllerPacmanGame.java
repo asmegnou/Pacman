@@ -18,7 +18,7 @@ public class ControllerPacmanGame extends AbstractController {
         //initialiser le model
          getGame().init();
         //creer les vues 
-         PacmanGame pacmanGame = (PacmanGame) getGame();
+        PacmanGame pacmanGame = (PacmanGame) getGame();
         ViewPacmanGame viewGame = new ViewPacmanGame(pacmanGame);
         ViewCommand viewCommand = new ViewCommand(this);
         
