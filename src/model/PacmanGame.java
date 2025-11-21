@@ -1,6 +1,10 @@
 package model;
 
+import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.JFileChooser;
 
 public class PacmanGame extends Game {
     private Maze maze;
@@ -25,7 +29,6 @@ public class PacmanGame extends Game {
     }
     public void initializeGame() {
         
-
         
         System.out.println("Début de initializeGame()...");
         
@@ -41,20 +44,20 @@ public class PacmanGame extends Game {
             System.out.println("  Fantômes: " + maze.getGhosts_start().size());
 
             //les initialiser avec une strategie random
-            MoveStrategie randomStrategy = new RandomMoveStrategie();
+            MoveStrategie strategie = new RandomMoveStrategie();
 
             //creation des Pacmans
             AgentFactory pacmanFactory = new PacmanFactory();
             for(PositionAgent pos : maze.getPacman_start()){
-                agents.add(pacmanFactory.createAgent(pos, randomStrategy));
-                            System.out.println("la taille des agents: "+agents.size());
+                agents.add(pacmanFactory.createAgent(pos, strategie));
+                System.out.println("la taille des agents: "+agents.size());
 
             }
 
             //creation des Fantomes 
             AgentFactory fantomFactory = new FantomFactory();
             for(PositionAgent pos : maze.getGhosts_start()){
-                agents.add(fantomFactory.createAgent(pos, randomStrategy));
+                agents.add(fantomFactory.createAgent(pos, strategie));
             }
             
             System.out.println("### Tous les agents créer : "+ agents.size());
@@ -67,38 +70,95 @@ public class PacmanGame extends Game {
         System.out.println("Fin de initializeGame()");
 
     }
+    // Dans PacmanGame.java
+    public void loadLayoutFromFile() {
+        JFileChooser chooser = new JFileChooser("layouts/");
+        int result = chooser.showOpenDialog(null);
+        if(result == JFileChooser.APPROVE_OPTION) {
+            File file = chooser.getSelectedFile();
+            this.setLayoutFile("layouts/" + file.getName());
+            System.out.println("Layout chargé avec : " + file.getName());
+        }
+    }   
 
     
     
+    @Override
+
     public Boolean gameContinue() {
-        // to do ca
-        return true;
+        boolean pacmanAlive = false;
+    
+        // Vérifier s'il reste au moins un Pacman vivant
+        for (Agent agent : agents) {
+            if (agent instanceof Pacman && agent.isAlive()) {
+                pacmanAlive = true;
+                break;
+            }
+        }
+    
+        // Vérifier s'il reste des pac-gommes ou capsules
+        boolean dotsRemaining = false;
+        if (maze != null) {
+            for (int x = 0; x < maze.getSizeX(); x++) {
+                for (int y = 0; y < maze.getSizeY(); y++) {
+                    if (maze.isFood(x, y) || maze.isCapsule(x, y)) {
+                        dotsRemaining = true;
+                        break;
+                    }
+                }
+                if (dotsRemaining) break;
+            }
+        }
+    
+        // Le jeu continue seulement si un Pacman est vivant et qu'il reste des pac-gommes/capsules
+        return pacmanAlive && dotsRemaining;
     }
     
+
     public void takeTurn() {
 
         //pour chaque agent on lui  fait choisi une action selon la strategie
         for (Agent agent: agents){
-            int action = agent.getStrategie().choosenAction(agent, maze);
+            int action = agent.getStrategie().getAction(agent, maze);
             //verifie  si l'action est legal
             if(agent.isLegalMove(maze, action)){ //alors appliquer l'action
                 agent.moveAgent(maze, action);
                 //verife que l'agent est un pacman si c'est le cas on verifie si'il y'a un pacgomme et le manger
-                if(agent instanceof Pacman){
-                    PositionAgent position = agent.getPositionAgent();
-                    //si la case contient pacgomme il se fait bouffé
-                    if(maze.isFood(position.getX(), position.getY())){
-                        maze.setFood(position.getX(), position.getY(), false);
-                        System.out.println("un pacgomme mangée en "+ position);
-                    } 
-                
-                }
+                System.out.println("taille : "+ agents.size());
+                agent.onPositionChanged(maze,agents);
+                System.out.println("taille : "+ agents.size());
             }
+            // Vérifier la fin de partie
+        /*    if (!gameContinue()) {
+                gameOver();
+            }*/
             notifyObserversGameChanged();
         }
     }
-    
+  
+
+    public ArrayList<PositionAgent> getCurrentPacmanPositions() {
+        ArrayList<PositionAgent> positions = new ArrayList<>();
+        for (Agent a : agents) {
+            if (a instanceof Pacman && a.isAlive()) {
+                positions.add(a.getPositionAgent());
+            }
+        }
+        return positions;
+    }
+
+    public ArrayList<PositionAgent> getCurrentGhostPositions() {
+        ArrayList<PositionAgent> positions = new ArrayList<>();
+        for (Agent a : agents) {
+            if (a instanceof Fantome && a.isAlive()) {
+                positions.add(a.getPositionAgent());
+            }
+        }
+        return positions;
+    }
+
+
     public void gameOver() {
-        // to do 
+        System.out.println("je suis appeler");
     }
 }

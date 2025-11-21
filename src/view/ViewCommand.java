@@ -97,9 +97,9 @@ public class ViewCommand implements ObserverGame {
     }
 
     @Override
-    public void onGameChanged(){
+    public void update(){
         //TODO
-        System.out.println("le labyrinthe a changer");
+        System.out.println("deplacement des agent et changement de labyrithe");
     }
 
     // Accesseurs pour les boutons et le slider

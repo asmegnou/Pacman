@@ -3,10 +3,13 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 
 import model.Maze;
 import model.ObserverGame;
 import model.PacmanGame;
+import model.PositionAgent;
 
 
 public class ViewPacmanGame implements ObserverGame {
@@ -17,8 +20,10 @@ public class ViewPacmanGame implements ObserverGame {
      private JMenuItem loadLayoutFileItem;
      private JMenuItem quitItem;
 
+
      public ViewPacmanGame(PacmanGame pacmanGame) {
 
+    
         this.pacmanGame = pacmanGame;
         frame = new JFrame("Pacman Game");
         
@@ -73,27 +78,39 @@ public class ViewPacmanGame implements ObserverGame {
 
     @Override
     public void onTurnChanged(int turn){
-            //to do 
+        // Afficher les positions dans la console
+        System.out.println("===== TOUR " + turn + " =====");
+
+        for (PositionAgent p : pacmanGame.getCurrentPacmanPositions()) {
+            System.out.println("PACMAN -> x=" + p.getX() + ", y=" + p.getY());
+        }
+
+        for (PositionAgent g : pacmanGame.getCurrentGhostPositions()) {
+            System.out.println("GHOST -> x=" + g.getX() + ", y=" + g.getY());
+     }
+
     }
+    
     @Override
 
-    public void onGameOver(){
-            //to do 
+    public void onGameOver() {
+      SwingUtilities.invokeLater(() -> {
+        JOptionPane.showMessageDialog(frame, "GAME OVER!");
+    });
     }
+
     @Override
-    public void onGameChanged(){
-        //Recharger le nouveau maze
+    public void update() {
         panelPacmanGame.setMaze(pacmanGame.getMaze());
-        panelPacmanGame.repaint();
-        //mettre a jour la position des agents 
-        panelPacmanGame.setPacmans_pos(pacmanGame.getMaze().getPacman_start());
-        panelPacmanGame.setGhosts_pos(pacmanGame.getMaze().getGhosts_start());
-        //redimentionner la feuntre :
+
+        // METTRE LES POSITIONS ACTUELLES !
+        panelPacmanGame.setPacmans_pos(pacmanGame.getCurrentPacmanPositions());
+        panelPacmanGame.setGhosts_pos(pacmanGame.getCurrentGhostPositions());
+
         redimentionner();
-
-        
-
+        panelPacmanGame.repaint();
     }
+
     private void redimentionner(){
         Maze maze = pacmanGame.getMaze();
         int mazeWidth = maze.getSizeX();
@@ -112,4 +129,5 @@ public class ViewPacmanGame implements ObserverGame {
         frame.setLocationRelativeTo(null);
 
     }
+   
 }

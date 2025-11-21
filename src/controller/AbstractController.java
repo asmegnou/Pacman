@@ -1,5 +1,6 @@
 package controller;
 import model.Game;
+import view.ViewPacmanGame;
 
 public abstract class AbstractController {
    protected Game game;
@@ -13,6 +14,7 @@ public abstract class AbstractController {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        
         game.init();
         game.launch();
     }

@@ -53,8 +53,8 @@ public class ViewSimpleGame implements ObserverGame {
 
 
      @Override
-    public void onGameChanged(){
-        //TODO
+    public void update(){
+    
         System.out.println("il ne se passe rien");
     }
 

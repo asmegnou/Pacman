@@ -1,8 +1,12 @@
 package model;
 
+import java.util.List;
+
 public abstract class Agent {
     private PositionAgent positionAgent;
+    private PositionAgent previousPosition;
     private MoveStrategie strategie;
+    private boolean alive = true; 
     public Agent(PositionAgent pos, MoveStrategie strategie){
         this.positionAgent=pos;
         this.strategie=strategie;
@@ -39,7 +43,7 @@ public abstract class Agent {
         this.strategie=strategie;
     }
     public void performeMove(Maze maze){
-        int action = strategie.choosenAction(this, maze);
+        int action = strategie.getAction(this, maze);
         moveAgent(maze, action);
     }
 
@@ -61,4 +65,20 @@ public abstract class Agent {
         
 
     }
+    public boolean isAlive(){
+        return alive;
+    }
+    public void die(){
+        alive=false;
+    }
+
+    public PositionAgent getPreviousPosition() {
+        return previousPosition;
+    }
+
+    public void setPreviousPosition(PositionAgent pos) {
+        this.previousPosition = pos;
+    }
+
+    public abstract void onPositionChanged(Maze maze, List<Agent> allAgents);
 }

@@ -11,6 +11,8 @@ public abstract class Game implements Runnable, ObservableGame {
     private Long time;
     private List<ObserverGame> observers = new ArrayList<>();
 
+    private boolean gameOverCalled=false;
+
     public Game(int maxTurn){
         this.maxTurn = maxTurn;
         this.isRunning = false;
@@ -19,6 +21,7 @@ public abstract class Game implements Runnable, ObservableGame {
 
     public void init(){
         this.turn = 0;
+        gameOverCalled=false;
         initializeGame();
     }
 
@@ -28,9 +31,12 @@ public abstract class Game implements Runnable, ObservableGame {
             takeTurn();
             notifyObserversTurnChanged();
         } else {
-            isRunning = false;
-            gameOver();
-            notifyObserversGameOver();
+            if(!gameOverCalled){
+                gameOverCalled=true;
+                isRunning = false;
+                gameOver();
+                notifyObserversGameOver();
+            } 
         }
     }
 
@@ -97,16 +103,16 @@ public abstract class Game implements Runnable, ObservableGame {
     }
 
     @Override
-    public void notifyObserversGameOver(){
-        for(ObserverGame obs : observers){
-            obs.onGameOver();
-        }
+   public void notifyObserversGameOver() {
+    for (ObserverGame obs : observers) {
+        obs.onGameOver();
     }
+}
 
     @Override
     public void notifyObserversGameChanged(){
         for(ObserverGame obs : observers){
-            obs.onGameChanged();
+            obs.update();
         }
     }
 
