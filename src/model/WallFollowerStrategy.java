@@ -25,7 +25,7 @@ public class WallFollowerStrategy implements MoveStrategie {
         }
         
         // Sinon faire demi-tour
-        lastAgentAction = turnAround(lastAgentAction);
+        lastAgentAction = turnRight(lastAgentAction);
         return lastAgentAction;
     }
     

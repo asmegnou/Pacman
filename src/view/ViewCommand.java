@@ -76,7 +76,7 @@ public class ViewCommand implements ObserverGame {
         //ajout des listners 
         restartButton.addActionListener(new ActionListener() { @Override public void actionPerformed(ActionEvent e) { controller.restart(); } }); 
         pauseButton.addActionListener(new ActionListener() { @Override public void actionPerformed(ActionEvent e) { controller.pause(); } }); 
-        runButton.addActionListener(new ActionListener() { @Override public void actionPerformed(ActionEvent e) { controller.play();} }); 
+        runButton.addActionListener(new ActionListener() { @Override public void actionPerformed(ActionEvent e) { controller.prepareAgents(); controller.play();} }); 
         stepButton.addActionListener(new ActionListener() { @Override public void actionPerformed(ActionEvent e) {controller.step(); } }); 
 
         speedSlider.addChangeListener(e -> {
@@ -84,7 +84,16 @@ public class ViewCommand implements ObserverGame {
             controller.setSpeed(speed);      // applique la vitesse au modèle
 });
     }
+// Masquer les contrôles de jeu
+public void hideGameControls() {
+  frame.setVisible(false);
+}
 
+// Afficher les contrôles de jeu
+public void showGameControls() {
+     frame.setVisible(false);
+
+}
     // Méthodes Observer
     @Override
     public void onGameOver() {

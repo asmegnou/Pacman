@@ -29,21 +29,13 @@ public class Pacman extends Agent {
         
       
         
-        for (Agent agent : allAgents){
-            if(agent instanceof Fantome && agent.isAlive()){
-                if(this.getPositionAgent().equals(agent.getPositionAgent())){
-                    state.handleGhostCollision(this, (Fantome)agent);
-                }
-            }
-            
-        }
-
+      
         
-        for (int i = allAgents.size() - 1; i >= 0; i--) {
+        /*   for (int i = allAgents.size() - 1; i >= 0; i--) {
             if (!allAgents.get(i).isAlive()) {
                 allAgents.remove(i); 
             }
-        }
+        }*/
         
         
 
@@ -63,6 +55,8 @@ public class Pacman extends Agent {
         return state.getStateName();
     }
 
-
+    public String getName(){
+        return "Pacman";
+    } 
     
 }

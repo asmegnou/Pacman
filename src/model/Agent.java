@@ -47,24 +47,34 @@ public abstract class Agent {
         moveAgent(maze, action);
     }
 
-    public void moveAgent(Maze maze, int direction){
-        if(!this.isLegalMove(maze, direction)){
-            System.out.println("###le movement est interdit");
-        }
-        PositionAgent position = this.getPositionAgent();
-        if (direction == Maze.NORTH) { //je n'ai pas pu mettre un switch car il attend une expression constante ce qui n'est pas le cas des Maze.NORTH..
-          position.setY(position.getY()-1);
-        } else if (direction == Maze.SOUTH) {
-          position.setY(position.getY()+1);;
-        } else if (direction == Maze.EAST) {
-          position.setX(position.getX()+1);;
-        } else if (direction == Maze.WEST) {
-          position.setX(position.getX()-1);;
-        }
-        position.setDir(direction);
-        
-
+public void moveAgent(Maze maze, int direction){
+    if(!this.isLegalMove(maze, direction)){
+        System.out.println("###le movement est interdit");
+        return;
     }
+
+    // Sauvegarder la position précédente
+    if (this.positionAgent != null) {
+        this.previousPosition = new PositionAgent(
+            positionAgent.getX(),
+            positionAgent.getY(),
+            positionAgent.getDir()
+        );
+    }
+
+    // Déplacer
+    PositionAgent position = this.getPositionAgent();
+    if (direction == Maze.NORTH) {
+        position.setY(position.getY() - 1);
+    } else if (direction == Maze.SOUTH) {
+        position.setY(position.getY() + 1);
+    } else if (direction == Maze.EAST) {
+        position.setX(position.getX() + 1);
+    } else if (direction == Maze.WEST) {
+        position.setX(position.getX() - 1);
+    }
+    position.setDir(direction);
+}
     public boolean isAlive(){
         return alive;
     }
@@ -81,4 +91,6 @@ public abstract class Agent {
     }
 
     public abstract void onPositionChanged(Maze maze, List<Agent> allAgents);
+
+    public abstract String getName();
 }

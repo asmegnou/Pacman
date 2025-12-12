@@ -16,4 +16,7 @@ public class ControllerSimpleGame  extends AbstractController{
         this.getGame().addObserver(viewCommand);
 
     }
+    @Override
+    public void prepareAgents(){ //ne fait rien ici 
+    }
 }

@@ -19,6 +19,7 @@ public class ViewPacmanGame implements ObserverGame {
      private PacmanGame pacmanGame;
      private JMenuItem loadLayoutFileItem;
      private JMenuItem quitItem;
+     private JMenuItem interactiveItem;
 
 
      public ViewPacmanGame(PacmanGame pacmanGame) {
@@ -48,11 +49,12 @@ public class ViewPacmanGame implements ObserverGame {
         JMenu menuFile= new JMenu("Menu");
         loadLayoutFileItem = new JMenuItem("charger un layout...");
         quitItem = new JMenuItem("Quitter");
-        
+        interactiveItem = new JMenuItem("Mode intéractive");
         menuFile.add(loadLayoutFileItem);
         menuFile.addSeparator();
 
         menuFile.add(quitItem);
+        menuFile.add(interactiveItem);
         menuBar.add(menuFile);
 
 
@@ -76,6 +78,9 @@ public class ViewPacmanGame implements ObserverGame {
         return quitItem;
     }
 
+    public JMenuItem getInteractive(){
+        return interactiveItem;
+    }
     @Override
     public void onTurnChanged(int turn){
         // Afficher les positions dans la console
@@ -128,6 +133,9 @@ public class ViewPacmanGame implements ObserverGame {
         frame.setSize(windowWidth, windowHeight);
         frame.setLocationRelativeTo(null);
 
+    }
+    public PanelPacmanGame getGamePanel() {
+        return panelPacmanGame;
     }
    
 }

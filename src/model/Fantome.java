@@ -27,6 +27,9 @@ public class Fantome extends Agent {
             System.out.println("👻 Fantôme n'est PLUS effrayé !");
         }
     }
+    
 }
-   
+   public String getName(){
+        return "Fantome";
+    } 
 }
